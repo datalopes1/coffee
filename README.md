@@ -1,6 +1,5 @@
 # Coffee Shop Sales Analysis
-
-Projeto de criação de um pipeline de dados e visualização de dados a partir do dataset Coffee Shop Sales da Maven Analytics.
+Projeto com objetivo de criar uma plataforma de dados com os dataset [Coffee Shop Sales](https://mavenanalytics.io/data-playground/coffee-shop-sales) da Maven Analytics. 
 
 ## 📜 Sumário
 1. [📌 Sobre o Projeto](#-sobre-o-projeto)
@@ -12,87 +11,57 @@ Projeto de criação de um pipeline de dados e visualização de dados a partir 
 
 
 ## 📌 Sobre o Projeto
-Este repositório contém um pipeline completo de dados transacionais de uma rede de cafeterias fictícia operando em três localizações em Nova York. O objetivo é extrair insights de negócio, identificar padrões de vendas e fornecer recomendações estratégicas para otimização operacional.
+A Maven Roasters é uma rede de cafeterias ficticia com 3 unidades em Nova Iorque, a proposta desse projeto é criar um pipeline de analytics end-to-end. O objetivo é extrair insights de negócio, identificar padrões de vendas e fornecer recomendações estratégicas para otimização operacional, além de responder as seguintes perguntas:
 
-![Imgur](https://i.imgur.com/9cldPlk.png)
+- Qual a tendência das vendas da Maven Roasters ao longo do tempo?
+- Quais os dias da semana tem maior movimento? Consegue trazer uma justificativa?
+- Quais os horários do dia com maior movimento? Essa tendência existe para todas as unidades?
+- Quais os produtos mais e menos vendidos? Quais trazem maior receita para o negócio?
+
+```mermaid
+flowchart LR
+    subgraph source["Sources"]
+        excel[/"Excel"/]
+    end
+
+    subgraph ingestion["Ingestion"]
+        dlt["dlt"]
+    end
+
+    subgraph storage["Storage"]
+        raw[("Raw")]
+        quality("Quality Gate")
+        staging[("Staging")]
+        quarantine["Quarantine"]
+        mart[("Data Mart")]
+    end
+
+    subgraph consume["Serving"]
+        reports["Relatórios"]
+        viz["Power BI"]
+    end
+
+    excel --> dlt
+    dlt --> raw
+    raw --> quality
+
+    quality -.->|Aprovado| staging
+    quality -.->|Reprovado| quarantine
+
+    staging --> mart
+
+    mart --> reports & viz
+
+```
 
 ## ⚙️ Tecnologias Utilizadas
-- Python 3.12
-- dlt (data load tool)
-- dbt (data build tool)
-- DuckDB
-- Power BI
+`WIP`
 
 ## 🚀 Como Executar
-Acesse o dashboard no [Power BI Service](https://app.powerbi.com/view?r=eyJrIjoiYmY4ODBhOWYtOGNmMC00NzQ5LTk4OGMtNjM2MTBlZmEwYjM4IiwidCI6ImJmOWUzNDgwLTkyM2UtNDNmMS04OTE1LTlmMmY3YjY2NTc0MSJ9). 
-
-![dash](https://i.imgur.com/qBBI1sG.png)
-
-#### Pré-requisitos
-- Python 3.12+
-- uv
-
-#### Execução 
-1️⃣ **Clone o repositório**
-```bash
-git clone https://github.com/datalopes1/coffee.git
-cd coffee
-```
-
-2️⃣ **Instale as dependências e crie um ambiente virtual**
-```bash
-pip install uv
-uv sync
-```
-3️⃣ **Ative o ambiente virtual**
-```bash
-source .venv/bin/activate  # Mac e Linux
-.venv\Scripts\activate  # Windows
-```
-
-4️⃣ **Execute o pipeline**
-```bash
-python -m src.pipeline
-```
+`WIP`
 
 ## 📊 Estrutura do Projeto
-```plaintext
-coffee/
-├── data/
-│   ├── raw/                 # Dados brutos em Excel
-│   │   └── sales.xlsx
-│   └── database/
-│       └── db.duckdb        # Banco de dados DuckDB
-├── dwh/                     # Projeto dbt
-│   ├── models/
-│   │   ├── stg/            # Staging (views)
-│   │   │   └── stg_excel__sales.sql
-│   │   ├── int/            # Intermediários (ephemeral)
-│   │   │   └── int_sales_enriched.sql
-│   │   └── marts/          # Marts (tables)
-│   │       └── sales/
-│   │           ├── fct_sales.sql
-│   │           ├── obt_sales.sql
-│   │           ├── dim_product.sql
-│   │           └── dim_store.sql
-│   ├── tests/
-│   ├── seeds/
-│   ├── macros/
-│   ├── analyses/
-│   ├── snapshots/
-│   ├── dbt_project.yml
-│   └── README.md
-├── dashboard/
-│   ├── sales_dashboard.pbip
-│   ├── sales_dashboard.Report/
-│   └── sales_dashboard.SemanticModel/
-├── src/
-│   └── pipeline.py          # Pipeline de ingestão e transformação
-├── pyproject.toml
-├── uv.lock
-└── .python-version
-
-```
+`WIP`
 
 ## 🗒️ Licença
 Este projeto está licenciado sob a MIT License - veja o arquivo [LICENSE](LICENSE.md) para mais detalhes.
