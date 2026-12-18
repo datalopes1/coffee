@@ -22,24 +22,23 @@ target-version = "py312"
 [tool.ruff.lint]
 select = [
     "E",
-    "W",
     "F",
+    "W",
     "I",
     "B",
-    "UP",
-    "SIM",
-    "C4",
-    "RET",
-    "RUF",
 ]
-ignore = ["E501"]
 
-[tool.ruff.format]
-quote-style = "double"
-indent-style = "space"
-line-ending = "auto"
+[tool.ruff.lint.isort]
+combine-as-imports = true
 
 [tool.sqlfluff.core]
 dialect = "duckdb"
 templater = "jinja"
-max_line_length = 88
+exclude_rules = ["ST06"]
+
+[tool.sqlfluff.rules.aliasing.table]
+aliasing = "implicit"
+
+[tool.sqlfluff.indentation]
+indented_joins = false
+tab_space_size = 4
