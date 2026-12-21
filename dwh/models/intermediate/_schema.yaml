@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_sales_enriched
+    description: "Vendas aprovadas enriquecidas com turno, horario truncado e receita por transacao."
+    columns:
+      - name: transaction_id
+        description: "Identificador da transacao."
+      - name: store_id
+        description: "Identificador da loja."
+      - name: product_id
+        description: "Identificador do produto."
+      - name: store_location
+        description: "Localizacao da loja."
+      - name: product_category
+        description: "Categoria do produto."
+      - name: product_type
+        description: "Tipo do produto."
+      - name: product_detail
+        description: "Descricao do produto."
+      - name: transaction_shift
+        description: "Turno derivado do horario, ou nulo antes das 06:00."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [MORNING, AFTERNOON, NIGHT]
+      - name: transaction_dt
+        description: "Data e hora da transacao."
+      - name: transaction_hr
+        description: "Horario truncado para o inicio da hora."
+      - name: transaction_qty
+        description: "Quantidade de itens vendidos."
+      - name: unit_price
+        description: "Preco unitario do produto."
+      - name: transaction_revenue
+        description: "Quantidade multiplicada pelo preco unitario."

@@ -2,11 +2,13 @@ from pathlib import Path
 
 import dlt
 from dlt.sources.filesystem import filesystem, read_csv
+from dotenv import load_dotenv
 from loguru import logger
 
 from src.utils import excel_to_csv
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
+load_dotenv(PROJECT_DIR / ".env")
 LOG_DIR = PROJECT_DIR / "logs"
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 BUCKET_DIR = PROJECT_DIR / "data" / "processed"
@@ -33,7 +35,7 @@ def load_raw():
 def main():
     pipeline = dlt.pipeline(
         pipeline_name="coffee",
-        destination=dlt.destinations.duckdb(f"{DATABASE_DIR}/coffee.duckdb"),
+        destination="postgres",
         dataset_name="raw",
         progress="tqdm",
         dev_mode=False,
