@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Dados de origem carregados pelo pipeline dlt."
+    tables:
+      - name: sales
+        description: "Linhas de venda ingeridas na carga atual."
+        columns:
+          - name: transaction_id
+            description: "Identificador da transacao na origem."
+          - name: store_id
+            description: "Identificador da loja na origem."
+          - name: product_id
+            description: "Identificador do produto na origem."
+          - name: transaction_date
+            description: "Data da transacao na origem."
+          - name: transaction_time
+            description: "Horario da transacao na origem."
+          - name: transaction_qty
+            description: "Quantidade de itens na origem."
+          - name: unit_price
+            description: "Preco unitario na origem."
+          - name: _dlt_load_id
+            description: "Identificador da carga atribuido pelo dlt."

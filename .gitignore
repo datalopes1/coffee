@@ -7,8 +7,9 @@ wheels/
 *.egg-info
 .ruff_cache
 .pbi
-data/database/dev.duckdb
+data/database/*.duckdb
+data/processed/*.csv
 
-# Virtual environments
 .venv
 logs
+.env

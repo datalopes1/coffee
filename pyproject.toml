@@ -6,12 +6,14 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "dbt-core>=1.12.2",
-    "dbt-duckdb>=1.11.0",
-    "dlt>=1.30.0",
+    "dbt-postgres>=1.10.0",
+    "dlt[parquet,postgres]>=1.30.0",
     "duckdb>=1.5.5",
     "loguru>=0.7.3",
     "openpyxl>=3.1.5",
     "pandas>=3.0.5",
+    "python-dotenv>=1.0.1",
+    "ruff>=0.17.8",
     "sqlfluff>=4.3.0",
 ]
 
@@ -32,7 +34,7 @@ select = [
 combine-as-imports = true
 
 [tool.sqlfluff.core]
-dialect = "duckdb"
+dialect = "postgres"
 templater = "jinja"
 exclude_rules = ["ST06"]
 

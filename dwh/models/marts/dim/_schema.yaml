@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: "Calendario diario de 2000 a 2099."
+    columns:
+      - name: date_key
+        description: "Data do calendario e chave da dimensao."
+        tests: [not_null, unique]
+      - name: year_number
+        description: "Ano civil."
+      - name: quarter_number
+        description: "Trimestre do ano, de 1 a 4."
+      - name: month_number
+        description: "Mes do ano, de 1 a 12."
+      - name: year_month
+        description: "Ano e mes no formato YYYY-MM."
+      - name: week_number
+        description: "Numero da semana ISO."
+      - name: weekday_number
+        description: "Dia da semana ISO, de 1 (segunda-feira) a 7 (domingo)."
+      - name: is_weekend
+        description: "Indica se a data cai em sabado ou domingo."
+
+  - name: dim_product
+    description: "Produtos com os atributos da venda mais recente por identificador."
+    columns:
+      - name: product_id
+        description: "Identificador do produto."
+        tests: [not_null, unique]
+      - name: product_category
+        description: "Categoria do produto."
+      - name: product_type
+        description: "Tipo do produto."
+      - name: product_detail
+        description: "Descricao do produto."
+
+  - name: dim_store
+    description: "Lojas com a localizacao da venda mais recente por identificador."
+    columns:
+      - name: store_id
+        description: "Identificador da loja."
+        tests: [not_null, unique]
+      - name: store_location
+        description: "Localizacao da loja."

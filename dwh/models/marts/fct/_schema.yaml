@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: fct_sales
+    description: "Tabela fato com uma linha por transacao de venda."
+    columns:
+      - name: transaction_id
+        description: "Identificador da transacao."
+        tests: [not_null, unique]
+      - name: store_id
+        description: "Identificador da loja da transacao."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+      - name: product_id
+        description: "Identificador do produto vendido."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: transaction_shift
+        description: "Turno derivado do horario da transacao; pode ser nulo antes das 06:00."
+        tests:
+          - accepted_values:
+              arguments:
+                values: [MORNING, AFTERNOON, NIGHT]
+      - name: transaction_dt
+        description: "Data e hora da transacao."
+      - name: date_key
+        description: "Data da transacao usada para relacionamento com dim_date."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: transaction_hr
+        description: "Horario truncado para o inicio da hora."
+      - name: transaction_qty
+        description: "Quantidade de itens vendidos."
+        tests: [not_null]
+      - name: unit_price
+        description: "Preco unitario do produto."
+        tests: [not_null]
+      - name: transaction_revenue
+        description: "Quantidade multiplicada pelo preco unitario."

@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: qlt_sales_validation
+    description: "Vendas raw convertidas e avaliadas pelas regras de qualidade."
+    columns:
+      - name: transaction_id
+        description: "Identificador da transacao convertido para integer."
+      - name: store_id
+        description: "Identificador da loja convertido para integer."
+      - name: product_id
+        description: "Identificador do produto convertido para integer."
+      - name: store_location
+        description: "Localizacao da loja padronizada em maiusculas."
+      - name: product_category
+        description: "Categoria do produto padronizada em maiusculas."
+      - name: product_type
+        description: "Tipo do produto padronizado em maiusculas."
+      - name: product_detail
+        description: "Descricao do produto padronizada em maiusculas."
+      - name: transaction_dt
+        description: "Data e hora da transacao convertidas para timestamp."
+      - name: transaction_hr
+        description: "Horario da transacao convertido para time."
+      - name: transaction_qty
+        description: "Quantidade convertida para decimal."
+      - name: unit_price
+        description: "Preco unitario convertido para decimal."
+      - name: _dlt_load_id
+        description: "Identificador da carga atribuido pelo dlt."
+      - name: _quality_check
+        description: "Primeiro codigo de regra de qualidade que falhou; nulo quando os campos avaliados sao validos."
+      - name: _is_valid
+        description: "Indicador numerico de validade: 1 para valido e 0 para invalido."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+
+  - name: qlt_quarantine_sales
+    description: "Vendas rejeitadas pelo modelo de validacao de qualidade."
+    columns:
+      - name: transaction_id
+        description: "Identificador da transacao convertido para integer, quando conversivel."
+      - name: store_id
+        description: "Identificador da loja convertido para integer, quando conversivel."
+      - name: product_id
+        description: "Identificador do produto convertido para integer, quando conversivel."
+      - name: store_location
+        description: "Localizacao da loja padronizada em maiusculas."
+      - name: product_category
+        description: "Categoria do produto padronizada em maiusculas."
+      - name: product_type
+        description: "Tipo do produto padronizado em maiusculas."
+      - name: product_detail
+        description: "Descricao do produto padronizada em maiusculas."
+      - name: transaction_dt
+        description: "Data e hora da transacao convertidas para timestamp."
+      - name: transaction_hr
+        description: "Horario da transacao convertido para time."
+      - name: transaction_qty
+        description: "Quantidade convertida para decimal."
+      - name: unit_price
+        description: "Preco unitario convertido para decimal."
+      - name: _dlt_load_id
+        description: "Identificador da carga atribuido pelo dlt."
+      - name: _quality_check
+        description: "Codigo da primeira regra de qualidade que falhou."
+        tests:
+          - not_null
+      - name: _is_valid
+        description: "Indicador numerico de validade; neste modelo deve ser 0."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0]
